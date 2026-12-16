@@ -1,0 +1,1402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The Determinants of Inflation in Japan (2020–2025) | BEEQK2030 Group 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-deep: #060913;
+    --bg-panel: rgba(15, 23, 42, 0.72);
+    --bg-card: rgba(15, 23, 42, 0.85);
+    --border: rgba(148, 163, 184, 0.18);
+    --border-glow: rgba(56, 189, 248, 0.45);
+    --text: #f8fafc;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --indigo: #818cf8;
+    --crimson: #f43f5e;
+    --amber: #fbbf24;
+    --emerald: #10b981;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    background: var(--bg-deep);
+    color: var(--text);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+    position: relative;
+  }
+
+  /* Ambient Animated Background & Grid */
+  .bg-grid {
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+    background-size: 46px 46px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(95px);
+    opacity: 0.42;
+    pointer-events: none;
+    z-index: 0;
+    animation: floatOrb 16s ease-in-out infinite alternate;
+  }
+
+  .orb-1 {
+    width: 440px;
+    height: 440px;
+    background: radial-gradient(circle, #f43f5e 0%, transparent 70%);
+    top: -120px;
+    right: -80px;
+  }
+
+  .orb-2 {
+    width: 480px;
+    height: 480px;
+    background: radial-gradient(circle, #0284c7 0%, transparent 70%);
+    bottom: -140px;
+    left: -100px;
+    animation-delay: -6s;
+  }
+
+  .orb-3 {
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, #eab308 0%, transparent 70%);
+    top: 40%;
+    left: 48%;
+    opacity: 0.16;
+    animation-delay: -11s;
+  }
+
+  @keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(35px, -25px) scale(1.08); }
+  }
+
+  /* Header Bar */
+  header {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    background: rgba(6, 9, 19, 0.82);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  .jp-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #fb7185, #e11d48);
+    box-shadow: 0 0 14px rgba(244, 63, 94, 0.85);
+  }
+
+  .badge-uum {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.18), rgba(56, 189, 248, 0.18));
+    border: 1px solid rgba(251, 191, 36, 0.4);
+    color: #fde68a;
+    padding: 3px 11px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+  }
+
+  .header-tools {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  kbd {
+    background: rgba(30, 41, 59, 0.9);
+    border: 1px solid var(--border);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 2px 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text);
+  }
+
+  /* Main Slide Stage */
+  main {
+    position: relative;
+    z-index: 5;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 44px;
+    overflow: hidden;
+  }
+
+  .slide {
+    display: none;
+    width: 100%;
+    max-width: 1240px;
+    height: 100%;
+    max-height: 730px;
+    background: var(--bg-panel);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 34px 44px;
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.6),
+      inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    flex-direction: column;
+    justify-content: space-between;
+    animation: slideEnter 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .slide::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--amber), var(--cyan), var(--indigo));
+    opacity: 0.85;
+  }
+
+  .slide.active {
+    display: flex;
+  }
+
+  @keyframes slideEnter {
+    from { opacity: 0; transform: translateY(16px) scale(0.985); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 14px;
+    margin-bottom: 16px;
+    gap: 16px;
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 1.8px;
+    color: var(--cyan);
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  h1 {
+    font-size: 2.35rem;
+    line-height: 1.18;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(100deg, #ffffff 15%, #bae6fd 55%, #fda4af 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  h2 {
+    font-size: 1.65rem;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 0.96rem;
+    margin-top: 6px;
+  }
+
+  .slide-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    overflow-y: auto;
+    padding-right: 4px;
+  }
+
+  /* Step-by-Step Reveal System */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+    filter: blur(4px);
+    transition:
+      opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+      filter 0.35s ease;
+    pointer-events: none;
+  }
+
+  .reveal.shown {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+    pointer-events: auto;
+  }
+
+  /* Grids & Glass Cards */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    position: relative;
+  }
+
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-glow);
+    box-shadow: 0 12px 28px rgba(2, 132, 199, 0.16);
+  }
+
+  .card h3 {
+    font-size: 1rem;
+    color: #f8fafc;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .card p, .card li {
+    font-size: 0.9rem;
+    line-height: 1.52;
+    color: #cbd5e1;
+  }
+
+  .card ul {
+    padding-left: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  /* KPI Metric Cards */
+  .kpi-card {
+    background: linear-gradient(160deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95));
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+
+  .kpi-label {
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    letter-spacing: 1.1px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+
+  .kpi-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.65rem;
+    font-weight: 700;
+    margin: 6px 0 4px;
+    color: #fff;
+  }
+
+  .kpi-sub {
+    font-size: 0.78rem;
+    color: #94a3b8;
+  }
+
+  .sparkline {
+    width: 100%;
+    height: 36px;
+    margin-top: 8px;
+  }
+
+  /* Equation Box */
+  .equation {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.02rem;
+    background: rgba(6, 9, 19, 0.92);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-left: 4px solid var(--cyan);
+    padding: 14px 18px;
+    border-radius: 12px;
+    color: #e0f2fe;
+    overflow-x: auto;
+    box-shadow: inset 0 0 24px rgba(56, 189, 248, 0.06);
+  }
+
+  /* Tables */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    background: rgba(15, 23, 42, 0.85);
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  th {
+    background: linear-gradient(90deg, rgba(56, 189, 248, 0.18), rgba(129, 140, 248, 0.14));
+    color: #bae6fd;
+    text-align: left;
+    padding: 11px 14px;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+    color: #e2e8f0;
+  }
+
+  tr:hover td {
+    background: rgba(56, 189, 248, 0.05);
+  }
+
+  tr:last-child td { border-bottom: none; }
+
+  .num {
+    text-align: right;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.84rem;
+  }
+
+  .pill {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.74rem;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pill-green { background: rgba(16, 185, 129, 0.16); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.4); }
+  .pill-red { background: rgba(244, 63, 94, 0.16); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.4); }
+  .pill-gold { background: rgba(251, 191, 36, 0.16); color: #fde68a; border: 1px solid rgba(251, 191, 36, 0.4); }
+  .pill-cyan { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.4); }
+
+  /* Cover Hero */
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .member-list {
+    list-style: none;
+    padding: 0;
+  }
+
+  .member-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin-bottom: 4px;
+    background: rgba(30, 41, 59, 0.5);
+    font-size: 0.86rem;
+  }
+
+  .member-list li strong {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+    font-size: 0.82rem;
+  }
+
+  /* Interactive Simulator Box on Slide 4 */
+  .sim-panel {
+    background: linear-gradient(135deg, rgba(15, 23, 42, 0.95), rgba(30, 41, 59, 0.88));
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+
+  .sim-sliders {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 10px;
+  }
+
+  .sim-control label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #cbd5e1;
+    margin-bottom: 6px;
+  }
+
+  .sim-control span {
+    font-family: 'JetBrains Mono', monospace;
+    color: var(--cyan);
+  }
+
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--cyan);
+    cursor: pointer;
+  }
+
+  /* Visual Chart / Scale Containers */
+  .dw-visual {
+    position: relative;
+    padding: 28px 0 12px;
+  }
+
+  .dw-bar {
+    display: flex;
+    height: 46px;
+    border-radius: 12px;
+    overflow: hidden;
+    font-size: 0.76rem;
+    font-weight: 800;
+    text-align: center;
+    border: 1px solid var(--border);
+  }
+
+  .dw-zone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 6px;
+  }
+
+  .dw-pin {
+    position: absolute;
+    top: 0;
+    transform: translateX(-50%);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 800;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .dw-pin::after {
+    content: "▼";
+    display: block;
+    text-align: center;
+    font-size: 0.7rem;
+    line-height: 0.8;
+  }
+
+  /* Interactive Quiz / Poll Card on Slide 9 */
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+
+  .quiz-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .quiz-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.12);
+  }
+
+  .quiz-btn.correct {
+    border-color: var(--emerald);
+    background: rgba(16, 185, 129, 0.2);
+    color: #a7f3d0;
+  }
+
+  .quiz-btn.wrong {
+    border-color: var(--crimson);
+    background: rgba(244, 63, 94, 0.18);
+    color: #fecdd3;
+  }
+
+  /* Footer Bar */
+  footer {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 32px;
+    background: rgba(6, 9, 19, 0.88);
+    backdrop-filter: blur(14px);
+    border-top: 1px solid var(--border);
+    font-size: 0.84rem;
+  }
+
+  .slide-pills {
+    display: flex;
+    gap: 6px;
+  }
+
+  .dot-btn {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: rgba(30, 41, 59, 0.7);
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .dot-btn.active {
+    background: var(--cyan);
+    color: #060913;
+    border-color: var(--cyan);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
+  }
+
+  .nav-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .nav-btn {
+    background: rgba(30, 41, 59, 0.9);
+    color: var(--text);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 0.8rem;
+    transition: all 0.2s ease;
+  }
+
+  .nav-btn:hover {
+    border-color: var(--cyan);
+    background: rgba(56, 189, 248, 0.16);
+  }
+
+  .nav-btn.primary {
+    background: linear-gradient(135deg, #38bdf8, #6366f1);
+    color: #ffffff;
+    border: none;
+    box-shadow: 0 4px 16px rgba(56, 189, 248, 0.35);
+  }
+
+  .nav-btn.primary:hover {
+    filter: brightness(1.1);
+  }
+
+  .progress-wrap {
+    flex: 1;
+    max-width: 240px;
+    height: 6px;
+    background: rgba(30, 41, 59, 0.9);
+    border-radius: 999px;
+    overflow: hidden;
+    margin: 0 16px;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--crimson), var(--amber), var(--cyan));
+    width: 0%;
+    transition: width 0.3s ease;
+  }
+
+  @media (max-width: 960px) {
+    main { padding: 12px; }
+    .slide { padding: 20px; max-height: none; }
+    .grid-2, .grid-3, .grid-4, .hero-grid, .sim-sliders, .quiz-options { grid-template-columns: 1fr; }
+    h1 { font-size: 1.55rem; }
+    .slide-pills { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<header>
+  <div class="brand">
+    <span class="jp-dot" title="Japan Macro Study"></span>
+    <span>BEEQK2030 BASIC ECONOMETRICS</span>
+    <span class="badge-uum">UUM · SEFB · GROUP 5</span>
+  </div>
+  <div class="header-tools">
+    <span>Step: <kbd>Space</kbd> / Click</span>
+    <span>Back: <kbd>↑</kbd></span>
+    <span>Slide: <kbd>←</kbd> <kbd>→</kbd></span>
+    <button class="nav-btn" id="revealAllBtn" style="padding:4px 10px; font-size:0.74rem;">Show All</button>
+  </div>
+</header>
+
+<main id="stage">
+
+  <!-- SLIDE 1: HERO COVER -->
+  <section class="slide active" data-title="Title">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">School of Economics, Finance and Banking · Session 2026/2027 (A261)</div>
+        <h1>The Determinants of Inflation in Japan:<br>A Monthly Time Series Analysis, 2020–2025</h1>
+        <p class="subtitle">Prepared for: <strong>Prof. Madya Dr. Mukhriz Izraf Azman Aziz</strong></p>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-4 reveal">
+        <div class="kpi-card">
+          <div class="kpi-label">Sample Window</div>
+          <div class="kpi-val" style="color:var(--cyan);">72 Mos</div>
+          <div class="kpi-sub">Jan 2020 – Dec 2025</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">CPI Inflation Range</div>
+          <div class="kpi-val" style="color:var(--crimson);">-1.2% → 4.3%</div>
+          <div class="kpi-sub">Deflation to 30-yr peak</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Baseline R²</div>
+          <div class="kpi-val" style="color:var(--amber);">83.11%</div>
+          <div class="kpi-sub">F(3, 68) = 111.50***</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Dynamic Model R²</div>
+          <div class="kpi-val" style="color:var(--emerald);">95.77%</div>
+          <div class="kpi-sub">DW fixed: 0.45 → 1.98</div>
+        </div>
+      </div>
+
+      <div class="hero-grid">
+        <div class="card reveal">
+          <h3>Group 5 Research Team <span class="pill pill-cyan">5 Members</span></h3>
+          <ul class="member-list">
+            <li><span>NURUL HIDAYAH BINTI JAFRI</span><strong>311855</strong></li>
+            <li><span>VISHAL ARASU</span><strong>312715</strong></li>
+            <li><span>MUHAMMAD AZRUL HAZIQ BIN MD AZMI</span><strong>313378</strong></li>
+            <li><span>KOH PEI XIAN</span><strong>310936</strong></li>
+            <li><span>NURUL AIN BINTI RAJINO RAJIMIN @ RAJIMUN</span><strong>310912</strong></li>
+          </ul>
+        </div>
+
+        <div class="card reveal" style="display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <h3>Research Roadmap <span class="pill pill-gold">4 Stages</span></h3>
+            <ul>
+              <li><strong>Stage 1 — Data & Macro Trends:</strong> Japan CPI, USD/JPY, Brent Crude Oil, and Unemployment (e-Stat & FRED).</li>
+              <li><strong>Stage 2 — Static Level OLS:</strong> Evaluating imported inflation, energy cost-push, and Phillips Curve slack.</li>
+              <li><strong>Stage 3 — CLRM Diagnostics:</strong> VIF multicollinearity, Breusch-Pagan heteroscedasticity, and Durbin-Watson autocorrelation.</li>
+              <li><strong>Stage 4 — Dynamic Remedy:</strong> Adding lagged inflation (CPI<sub>t−1</sub>) to capture YoY inertia.</li>
+            </ul>
+          </div>
+          <div style="margin-top:10px; font-size:0.8rem; color:var(--cyan); font-weight:700;">
+            💡 Tip: Click anywhere or press Space to reveal each card step-by-step
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: DATASET & VARIABLES -->
+  <section class="slide" data-title="Variables">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Section 1.0 & 3.0 · Variable Operationalization</div>
+        <h2>Macroeconomic Variables & Theoretical Channels (n = 72)</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3>Y: CPI_INFLATION (%) <span class="pill pill-gold">Dependent Variable</span></h3>
+          <p>Japan's monthly headline Consumer Price Index year-on-year percentage change. Captures broad household price movements across goods and services.</p>
+          <svg class="sparkline" viewBox="0 0 240 36" preserveAspectRatio="none">
+            <polyline fill="none" stroke="#fbbf24" stroke-width="2.5" points="0,30 30,33 60,31 90,22 120,8 150,12 180,10 210,6 240,9"/>
+          </svg>
+          <p style="font-size:0.76rem; color:var(--muted);">Source: Statistics Bureau of Japan (e-Stat)</p>
+        </div>
+
+        <div class="card reveal">
+          <h3>X1: USDJPY (JPY / USD) <span class="pill pill-green">Expected (+)</span></h3>
+          <p>Bilateral nominal exchange rate. A rise in USD/JPY indicates <strong>Yen depreciation</strong>, making imported food, fuel, and raw materials costlier in Yen.</p>
+          <svg class="sparkline" viewBox="0 0 240 36" preserveAspectRatio="none">
+            <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="0,32 35,33 70,28 105,16 140,14 175,7 210,4 240,6"/>
+          </svg>
+          <p style="font-size:0.76rem; color:var(--muted);">Source: Statistics Bureau of Japan (e-Stat)</p>
+        </div>
+
+        <div class="card reveal">
+          <h3>X2: BRENT_USD (USD / Barrel) <span class="pill pill-green">Expected (+)</span></h3>
+          <p>Global Brent crude oil benchmark price. Japan relies heavily on imported energy; oil surges raise electricity, transport, and production costs.</p>
+          <svg class="sparkline" viewBox="0 0 240 36" preserveAspectRatio="none">
+            <polyline fill="none" stroke="#f43f5e" stroke-width="2.5" points="0,24 25,34 65,22 105,4 145,16 185,15 240,19"/>
+          </svg>
+          <p style="font-size:0.76rem; color:var(--muted);">Source: Federal Reserve Economic Data (FRED / IMF)</p>
+        </div>
+
+        <div class="card reveal">
+          <h3>X3: UNEMP_RATE (%) <span class="pill pill-red">Expected (−)</span></h3>
+          <p>Percentage of Japan's active labor force unemployed. Higher unemployment reflects weaker household purchasing power and demand-pull cooling (Phillips Curve).</p>
+          <svg class="sparkline" viewBox="0 0 240 36" preserveAspectRatio="none">
+            <polyline fill="none" stroke="#a78bfa" stroke-width="2.5" points="0,24 35,8 75,11 115,18 155,21 195,25 240,26"/>
+          </svg>
+          <p style="font-size:0.76rem; color:var(--muted);">Source: Statistics Bureau of Japan (e-Stat)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: DESCRIPTIVE STATISTICS -->
+  <section class="slide" data-title="Descriptive Stats">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Section 1.0 · Table 1</div>
+        <h2>Summary Descriptive Statistics (Original Level, n = 72)</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th class="num">Obs (n)</th>
+            <th class="num">Mean</th>
+            <th class="num">Median</th>
+            <th class="num">Std. Dev.</th>
+            <th class="num">Min</th>
+            <th class="num">Max</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="reveal">
+            <td><strong>CPI_INFLATION (%)</strong></td>
+            <td class="num">72</td>
+            <td class="num">1.9056</td>
+            <td class="num">2.6000</td>
+            <td class="num">1.6012</td>
+            <td class="num" style="color:#fda4af;">-1.2000</td>
+            <td class="num" style="color:#6ee7b7;">4.3000</td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>USDJPY (JPY/USD)</strong></td>
+            <td class="num">72</td>
+            <td class="num">131.8739</td>
+            <td class="num">137.6450</td>
+            <td class="num">18.9383</td>
+            <td class="num">103.3300</td>
+            <td class="num" style="color:#7dd3fc;">160.9300</td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>BRENT_USD (USD/bbl)</strong></td>
+            <td class="num">72</td>
+            <td class="num">73.9533</td>
+            <td class="num">75.0840</td>
+            <td class="num">18.6467</td>
+            <td class="num">26.8486</td>
+            <td class="num" style="color:#fde68a;">117.6927</td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>UNEMP_RATE (%)</strong></td>
+            <td class="num">72</td>
+            <td class="num">2.6403</td>
+            <td class="num">2.6000</td>
+            <td class="num">0.1758</td>
+            <td class="num">2.4000</td>
+            <td class="num">3.1000</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-3 reveal">
+        <div class="card">
+          <h3>Regime Shift in Prices</h3>
+          <p>Mean inflation is <strong>1.91%</strong> (median <strong>2.60%</strong>), spanning COVID-era deflation (<strong>-1.20%</strong>) to post-2022 cost-push peaks (<strong>4.30%</strong>).</p>
+        </div>
+        <div class="card">
+          <h3>Historic Yen Weakness</h3>
+          <p>USD/JPY swung by <strong>¥57.60</strong>—from <strong>¥103.33</strong> to <strong>¥160.93</strong> per USD—amplifying imported price pressures.</p>
+        </div>
+        <div class="card">
+          <h3>Tight Labor Market</h3>
+          <p>Japan's unemployment stayed remarkably stable around <strong>2.64%</strong> (SD = <strong>0.18%</strong>), bounded between 2.40% and 3.10%.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: MODEL SPECIFICATION + INTERACTIVE SIMULATOR -->
+  <section class="slide" data-title="Model & Simulator">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Section 2.0 · Functional Form & Live What-If Sandbox</div>
+        <h2>Baseline Linear Level Model & Interactive Prediction</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="equation reveal">
+        <strong>PRF:</strong> CPI_INFLATION<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub> USDJPY<sub>t</sub> + β<sub>2</sub> BRENT_USD<sub>t</sub> + β<sub>3</sub> UNEMP_RATE<sub>t</sub> + u<sub>t</sub><br>
+        <strong>SRF:</strong> CPI_INFLATION&#770;<sub>t</sub> = 1.3036 + 0.0531 USDJPY<sub>t</sub> + 0.0087 BRENT_USD<sub>t</sub> − 2.6703 UNEMP_RATE<sub>t</sub>
+      </div>
+
+      <div class="grid-3 reveal">
+        <div class="card">
+          <h3>USD/JPY (+0.0531)</h3>
+          <p>A <strong>¥10 depreciation</strong> raises predicted CPI inflation by <strong>+0.53 percentage points</strong>, holding oil and unemployment fixed.</p>
+        </div>
+        <div class="card">
+          <h3>Brent Oil (+0.0087)</h3>
+          <p>A <strong>US$10/bbl increase</strong> raises predicted CPI inflation by <strong>+0.09 percentage points</strong> (weakly significant at 10%).</p>
+        </div>
+        <div class="card">
+          <h3>Unemployment (−2.6703)</h3>
+          <p>A <strong>0.1 pp rise</strong> in unemployment lowers predicted CPI inflation by <strong>−0.27 percentage points</strong> (Phillips Curve).</p>
+        </div>
+      </div>
+
+      <!-- Interactive Live Sandbox -->
+      <div class="sim-panel reveal">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+          <div>
+            <span class="pill pill-cyan">INTERACTIVE OLS SIMULATOR</span>
+            <strong style="margin-left:8px; font-size:0.95rem;">Test how Japan's predicted CPI inflation responds to macro shocks:</strong>
+          </div>
+          <div style="font-family:'JetBrains Mono', monospace; font-size:1.15rem; font-weight:800; color:var(--amber);">
+            Predicted CPI&#770; = <span id="simOutput">1.90%</span>
+          </div>
+        </div>
+
+        <div class="sim-sliders">
+          <div class="sim-control">
+            <label>USD/JPY Rate <span id="valJpy">131.9</span></label>
+            <input type="range" id="slideJpy" min="103" max="161" step="0.5" value="131.9">
+          </div>
+          <div class="sim-control">
+            <label>Brent Crude ($) <span id="valOil">74.0</span></label>
+            <input type="range" id="slideOil" min="27" max="118" step="1" value="74">
+          </div>
+          <div class="sim-control">
+            <label>Unemployment (%) <span id="valUnemp">2.64</span></label>
+            <input type="range" id="slideUnemp" min="2.4" max="3.1" step="0.05" value="2.64">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: BASELINE OLS RESULTS -->
+  <section class="slide" data-title="Baseline OLS">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Section 4.1 · Hypothesis Testing & Goodness of Fit</div>
+        <h2>Static Level OLS Regression Output (n = 72, df = 68)</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <table>
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th class="num">Estimated β&#770;</th>
+            <th class="num">Std. Error</th>
+            <th class="num">t-statistic</th>
+            <th class="num">p-value</th>
+            <th>5% Decision (|t| &gt; 1.995)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="reveal">
+            <td><strong>Constant</strong></td>
+            <td class="num">1.3036</td>
+            <td class="num">2.2975</td>
+            <td class="num">0.567</td>
+            <td class="num">0.572</td>
+            <td><span class="pill pill-gold">Insignificant (No economic meaning)</span></td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>USDJPY</strong></td>
+            <td class="num">0.0531***</td>
+            <td class="num">0.0061</td>
+            <td class="num">8.751</td>
+            <td class="num">0.000</td>
+            <td><span class="pill pill-green">Reject H₀ · Significant at 1%</span></td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>BRENT_USD</strong></td>
+            <td class="num">0.0087*</td>
+            <td class="num">0.0049</td>
+            <td class="num">1.780</td>
+            <td class="num">0.079</td>
+            <td><span class="pill pill-gold">Do Not Reject at 5% (10% sig.)</span></td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>UNEMP_RATE</strong></td>
+            <td class="num">-2.6703***</td>
+            <td class="num">0.6359</td>
+            <td class="num">-4.199</td>
+            <td class="num">0.000</td>
+            <td><span class="pill pill-green">Reject H₀ · Significant at 1%</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="grid-3 reveal">
+        <div class="card">
+          <h3>R² = 0.8311 <span class="pill pill-cyan">Adj. 0.8236</span></h3>
+          <p><strong>83.11%</strong> of total variation in Japan's monthly CPI inflation (2020–2025) is explained jointly by the three regressors; 16.89% remains unexplained.</p>
+        </div>
+        <div class="card">
+          <h3>F(3, 68) = 111.50 <span class="pill pill-green">p &lt; 0.001</span></h3>
+          <p>Exceeds the 5% critical value (<strong>2.740</strong>) with p = 3.37×10⁻²⁶. We reject H₀: β₁ = β₂ = β₃ = 0; the model is jointly significant.</p>
+        </div>
+        <div class="card">
+          <h3>Correlation r(Y, Y&#770;) = 0.9116</h3>
+          <p>The squared Pearson correlation between actual and predicted inflation is <strong>0.9116² = 0.8311 = R²</strong>, verifying OLS fit consistency.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: DIAGNOSTICS 1 (VIF & BREUSCH-PAGAN) -->
+  <section class="slide" data-title="VIF & Heteroscedasticity">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Section 5.1 & 5.2 · CLRM Assumption Checks</div>
+        <h2>Multicollinearity (VIF) & Heteroscedasticity (Breusch-Pagan)</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3>1. Multicollinearity Check <span class="pill pill-green">Passed · Low VIF</span></h3>
+          <table style="margin:10px 0;">
+            <thead>
+              <tr>
+                <th>Explanatory Variable</th>
+                <th class="num">VIF</th>
+                <th class="num">Auxiliary R²</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>USDJPY</strong></td>
+                <td class="num">2.0760</td>
+                <td class="num">0.5183</td>
+              </tr>
+              <tr>
+                <td><strong>UNEMP_RATE</strong></td>
+                <td class="num">1.9611</td>
+                <td class="num">0.4901</td>
+              </tr>
+              <tr>
+                <td><strong>BRENT_USD</strong></td>
+                <td class="num">1.3112</td>
+                <td class="num">0.2373</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>All VIFs are close to <strong>1.0</strong> (far below 5 or 10). Each variable captures a distinct channel without severe linear overlap, so all three are retained.</p>
+        </div>
+
+        <div class="card reveal">
+          <h3>2. Breusch-Pagan LM Test <span class="pill pill-green">Passed · Homoscedastic</span></h3>
+          <ul>
+            <li><strong>Hypothesis:</strong> H₀: Var(u<sub>t</sub> | X) = σ² (constant error variance)</li>
+            <li><strong>Static Level OLS (n = 72, df = 3):</strong><br>
+              LM = 72 × 0.0143 = <strong>1.0280</strong> &lt; χ²<sub>0.05</sub>(3) = <strong>7.8147</strong> (p = 0.7945)</li>
+            <li><strong>Dynamic OLS (n = 71, df = 4):</strong><br>
+              LM = 71 × 0.0269 = <strong>1.9109</strong> &lt; χ²<sub>0.05</sub>(4) = <strong>9.4877</strong> (p = 0.7521)</li>
+            <li><strong>Conclusion:</strong> Do not reject H₀ in either specification. Residual vs. Fitted scatter plots show no funnel or fan-shaped spread.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: DIAGNOSTICS 2 (DURBIN-WATSON VISUAL) -->
+  <section class="slide" data-title="Autocorrelation (DW)">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Section 5.3 · Serial Correlation Diagnosis</div>
+        <h2>Autocorrelation: Durbin-Watson (DW) Decision Scale</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="card reveal">
+        <h3>Durbin-Watson 5% Decision Zones (0 to 4 Scale)</h3>
+        <div class="dw-visual">
+          <div class="dw-pin" style="left:11%; background:#f43f5e; color:#fff;">Static DW = 0.4453</div>
+          <div class="dw-pin" style="left:49.5%; background:#10b981; color:#060913;">Dynamic DW = 1.9791</div>
+          <div class="dw-bar">
+            <div class="dw-zone" style="width:38%; background:#be123c;">Reject H₀: Positive (+)<br>0 to dL (1.532)</div>
+            <div class="dw-zone" style="width:5%; background:#d97706;">?</div>
+            <div class="dw-zone" style="width:14%; background:#047857;">Do Not Reject H₀<br>dU (1.705) – 2.295</div>
+            <div class="dw-zone" style="width:5%; background:#d97706;">?</div>
+            <div class="dw-zone" style="width:38%; background:#4338ca;">Reject H₀: Negative (−)<br>2.468 to 4.000</div>
+          </div>
+        </div>
+        <p style="font-size:0.8rem; color:var(--muted);">Critical bounds (α = 0.05): Static (n=72, k'=3) → dL = 1.532, dU = 1.705 &nbsp;|&nbsp; Dynamic (n=71, k'=4) → dL = 1.494, dU = 1.735</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card reveal">
+          <h3>Problem in Static Model <span class="pill pill-red">DW = 0.4453 &lt; dL</span></h3>
+          <p>Severe positive first-order autocorrelation! Why? Monthly year-over-year CPI shares <strong>11 overlapping months</strong> of price changes between consecutive months, creating strong inflation momentum ("inertia").</p>
+        </div>
+
+        <div class="card reveal">
+          <h3>Resolution in Dynamic Model <span class="pill pill-green">DW = 1.9791 &gt; dU</span></h3>
+          <p>Rather than merely patching standard errors, adding lagged inflation (<strong>CPI_INFLATION<sub>t−1</sub></strong>) models the root persistence directly—moving DW right next to <strong>2.00</strong> (1.735 &lt; 1.9791 &lt; 2.265).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: REMEDY & MODEL COMPARISON -->
+  <section class="slide" data-title="Dynamic Remedy">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Section 6.0 · Re-specification & Econometric Judgement</div>
+        <h2>Static Baseline vs. Dynamic Lagged-Inflation Model</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="equation reveal" style="font-size:0.95rem;">
+        CPI_INFLATION&#770;<sub>t</sub> = 0.4775 + 0.0065 USDJPY<sub>t</sub> + 0.0077 BRENT_USD<sub>t</sub> − 0.5814 UNEMP_RATE<sub>t</sub> + 0.8122 CPI_INFLATION<sub>t−1</sub>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Variable</th>
+            <th class="num">Static OLS β&#770; (SE)</th>
+            <th class="num">Dynamic OLS β&#770; (SE)</th>
+            <th class="num">Dynamic t-stat</th>
+            <th class="num">Dynamic p-value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="reveal">
+            <td><strong>Constant</strong></td>
+            <td class="num">1.3036 (2.2974)</td>
+            <td class="num">0.4775 (1.2720)</td>
+            <td class="num">0.3754</td>
+            <td class="num">0.7086</td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>USDJPY</strong></td>
+            <td class="num">0.0531*** (0.0061)</td>
+            <td class="num">0.0065 (0.0046)</td>
+            <td class="num">1.4342</td>
+            <td class="num">0.1562</td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>BRENT_USD</strong></td>
+            <td class="num">0.0087* (0.0049)</td>
+            <td class="num" style="color:#6ee7b7;"><strong>0.0077*** (0.0025)</strong></td>
+            <td class="num">3.1053</td>
+            <td class="num">0.0028</td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>UNEMP_RATE</strong></td>
+            <td class="num">-2.6703*** (0.6359)</td>
+            <td class="num">-0.5814 (0.3840)</td>
+            <td class="num">-1.5141</td>
+            <td class="num">0.1348</td>
+          </tr>
+          <tr class="reveal">
+            <td><strong>CPI_INFLATION<sub>t−1</sub></strong></td>
+            <td class="num">—</td>
+            <td class="num" style="color:#fde68a;"><strong>0.8122*** (0.0580)</strong></td>
+            <td class="num"><strong>14.0117</strong></td>
+            <td class="num"><strong>0.0000</strong></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="card reveal" style="border-color:rgba(251, 191, 36, 0.35);">
+        <h3>Why Do USDJPY & UNEMP_RATE Change? <span class="pill pill-gold">R² = 0.9577 · F = 373.10</span></h3>
+        <p>Because monthly YoY CPI carries high inertia (<strong>β&#770; = 0.8122***</strong>), gradual month-to-month exchange rate and labor market effects are already embedded inside last month's inflation, while immediate global oil price shocks (<strong>0.0077***</strong>) remain significant at the 1% level. <em>(Note: DW is interpreted with caution since lagged Y biases DW toward 2.)</em></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: SUMMARY & INTERACTIVE Q&A CHECK -->
+  <section class="slide" data-title="Conclusion & Quiz">
+    <div class="slide-header">
+      <div>
+        <div class="section-tag">Conclusion · Key Takeaways & Class Check</div>
+        <h2>Summary of Empirical Findings & Quick Knowledge Check</h2>
+      </div>
+    </div>
+
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="card reveal">
+          <h3>1. Baseline Drivers</h3>
+          <p>Yen depreciation (<strong>USDJPY</strong>) and lower unemployment (<strong>UNEMP_RATE</strong>) strongly co-move with Japan's CPI inflation in static levels (<strong>R² = 83.11%</strong>).</p>
+        </div>
+        <div class="card reveal">
+          <h3>2. Diagnostics Catch Bias</h3>
+          <p>VIF (&lt; 2.1) and Breusch-Pagan (p = 0.79) pass, but <strong>DW = 0.4453</strong> exposes severe serial correlation caused by overlapping 12-month YoY price changes.</p>
+        </div>
+        <div class="card reveal">
+          <h3>3. Dynamic Persistence</h3>
+          <p>Adding <strong>CPI_INFLATION<sub>t−1</sub></strong> resolves autocorrelation (<strong>DW = 1.9791</strong>), lifts R² to <strong>95.77%</strong>, and isolates immediate Brent oil shocks.</p>
+        </div>
+      </div>
+
+      <!-- Interactive Audience Quick Check -->
+      <div class="card reveal" style="border-color:rgba(56, 189, 248, 0.4);">
+        <h3>Quick Audience Check: Why did our static model have DW = 0.4453? <span class="pill pill-cyan" id="quizStatus">Click an option</span></h3>
+        <div class="quiz-options">
+          <button class="quiz-btn" data-correct="false"><strong>A.</strong> Severe multicollinearity between USDJPY and Brent Oil (VIF &gt; 10)</button>
+          <button class="quiz-btn" data-correct="true"><strong>B.</strong> Monthly YoY CPI shares 11 overlapping months, creating inflation inertia</button>
+          <button class="quiz-btn" data-correct="false"><strong>C.</strong> Heteroscedasticity in error variance (Breusch-Pagan p &lt; 0.01)</button>
+        </div>
+      </div>
+
+      <div style="text-align:center; font-size:0.88rem; color:var(--muted);" class="reveal">
+        <strong>Thank You!</strong> · Group 5 · BEEQK2030 Basic Econometrics · Universiti Utara Malaysia (UUM)
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div id="slideCounter" style="font-family:'JetBrains Mono', monospace; font-size:0.8rem;">Slide 1/9 · Step 0/3</div>
+  <div class="slide-pills" id="slidePills"></div>
+  <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
+  <div class="nav-buttons">
+    <button class="nav-btn" id="prevSlideBtn">← Prev</button>
+    <button class="nav-btn" id="undoStepBtn">↑ Hide</button>
+    <button class="nav-btn primary" id="nextStepBtn">Reveal / Next →</button>
+  </div>
+</footer>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const slideCounter = document.getElementById('slideCounter');
+  const progressBar = document.getElementById('progressBar');
+  const slidePills = document.getElementById('slidePills');
+  const prevSlideBtn = document.getElementById('prevSlideBtn');
+  const undoStepBtn = document.getElementById('undoStepBtn');
+  const nextStepBtn = document.getElementById('nextStepBtn');
+  const revealAllBtn = document.getElementById('revealAllBtn');
+
+  let currentSlide = 0;
+
+  // Build quick-jump slide number pills in footer
+  slides.forEach((_, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'dot-btn';
+    btn.textContent = idx + 1;
+    btn.title = `Go to Slide ${idx + 1}`;
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      goToSlide(idx, false);
+    });
+    slidePills.appendChild(btn);
+  });
+
+  function getReveals(slideIdx) {
+    return Array.from(slides[slideIdx].querySelectorAll('.reveal'));
+  }
+
+  function updateUI() {
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === currentSlide));
+    Array.from(slidePills.children).forEach((b, idx) => b.classList.toggle('active', idx === currentSlide));
+
+    const reveals = getReveals(currentSlide);
+    const shownCount = reveals.filter(el => el.classList.contains('shown')).length;
+    slideCounter.textContent = `Slide ${currentSlide + 1}/${slides.length} · Step ${shownCount}/${reveals.length}`;
+
+    const subProgress = reveals.length > 0 ? (shownCount / reveals.length) : 1;
+    const pct = ((currentSlide + subProgress) / slides.length) * 100;
+    progressBar.style.width = `${Math.min(100, pct)}%`;
+
+    history.replaceState(null, '', `#${currentSlide + 1}`);
+  }
+
+  function goToSlide(index, revealAll = false) {
+    if (index < 0 || index >= slides.length) return;
+    currentSlide = index;
+    const reveals = getReveals(currentSlide);
+    reveals.forEach(el => el.classList.toggle('shown', revealAll));
+    updateUI();
+  }
+
+  function revealNext() {
+    const reveals = getReveals(currentSlide);
+    const nextHidden = reveals.find(el => !el.classList.contains('shown'));
+    if (nextHidden) {
+      nextHidden.classList.add('shown');
+      updateUI();
+    } else if (currentSlide < slides.length - 1) {
+      goToSlide(currentSlide + 1, false);
+    }
+  }
+
+  function hideLastStep() {
+    const reveals = getReveals(currentSlide);
+    const shown = reveals.filter(el => el.classList.contains('shown'));
+    if (shown.length > 0) {
+      shown[shown.length - 1].classList.remove('shown');
+      updateUI();
+    } else if (currentSlide > 0) {
+      goToSlide(currentSlide - 1, true);
+    }
+  }
+
+  // Click anywhere on slide stage (except interactive inputs/buttons) to reveal next step
+  document.getElementById('stage').addEventListener('click', (e) => {
+    if (e.target.closest('button, a, kbd, input, .sim-panel, .quiz-options')) return;
+    revealNext();
+  });
+
+  prevSlideBtn.addEventListener('click', () => goToSlide(currentSlide - 1, true));
+  undoStepBtn.addEventListener('click', hideLastStep);
+  nextStepBtn.addEventListener('click', revealNext);
+  revealAllBtn.addEventListener('click', () => {
+    const reveals = getReveals(currentSlide);
+    const allShown = reveals.every(el => el.classList.contains('shown'));
+    reveals.forEach(el => el.classList.toggle('shown', !allShown));
+    updateUI();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (['Space', 'ArrowDown', 'Enter'].includes(e.code)) {
+      e.preventDefault();
+      revealNext();
+    } else if (e.code === 'ArrowUp') {
+      e.preventDefault();
+      hideLastStep();
+    } else if (e.code === 'ArrowRight' || e.code === 'PageDown') {
+      e.preventDefault();
+      goToSlide(currentSlide + 1, false);
+    } else if (e.code === 'ArrowLeft' || e.code === 'PageUp') {
+      e.preventDefault();
+      goToSlide(currentSlide - 1, true);
+    }
+  });
+
+  // Interactive OLS Simulator Logic (Slide 4)
+  const slideJpy = document.getElementById('slideJpy');
+  const slideOil = document.getElementById('slideOil');
+  const slideUnemp = document.getElementById('slideUnemp');
+  const valJpy = document.getElementById('valJpy');
+  const valOil = document.getElementById('valOil');
+  const valUnemp = document.getElementById('valUnemp');
+  const simOutput = document.getElementById('simOutput');
+
+  function updateSim() {
+    const jpy = parseFloat(slideJpy.value);
+    const oil = parseFloat(slideOil.value);
+    const unemp = parseFloat(slideUnemp.value);
+
+    valJpy.textContent = jpy.toFixed(1);
+    valOil.textContent = oil.toFixed(0);
+    valUnemp.textContent = unemp.toFixed(2);
+
+    const cpiHat = 1.3036 + (0.0531 * jpy) + (0.0087 * oil) - (2.6703 * unemp);
+    simOutput.textContent = `${cpiHat.toFixed(2)}%`;
+  }
+
+  [slideJpy, slideOil, slideUnemp].forEach(el => el.addEventListener('input', updateSim));
+  updateSim();
+
+  // Interactive Quiz Logic (Slide 9)
+  const quizBtns = document.querySelectorAll('.quiz-btn');
+  const quizStatus = document.getElementById('quizStatus');
+  quizBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      quizBtns.forEach(b => b.classList.remove('correct', 'wrong'));
+      const isRight = btn.dataset.correct === 'true';
+      btn.classList.add(isRight ? 'correct' : 'wrong');
+      quizStatus.textContent = isRight ? '✓ Spot on! Overlapping YoY inertia' : '✕ Not quite — check B!';
+    });
+  });
+
+  // Hash navigation (#1 .. #9)
+  const hashNum = parseInt(window.location.hash.replace('#', ''), 10);
+  if (!isNaN(hashNum) && hashNum >= 1 && hashNum <= slides.length) {
+    currentSlide = hashNum - 1;
+  }
+  updateUI();
+</script>
+</body>
+</html>
