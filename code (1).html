@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BEEQ2023 — Japan Inflation Determinants (Group 5)</title>
+  <style>
+    :root {
+      --bg: #070b18;
+      --panel: rgba(16, 25, 48, 0.78);
+      --panel-border: rgba(148, 163, 184, 0.24);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --cyan: #22d3ee;
+      --indigo: #818cf8;
+      --pink: #f472b6;
+      --amber: #fbbf24;
+      --emerald: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(34, 211, 238, 0.24), transparent 38%),
+        radial-gradient(circle at 86% 16%, rgba(244, 114, 182, 0.20), transparent 36%),
+        radial-gradient(circle at 75% 88%, rgba(129, 140, 248, 0.24), transparent 44%),
+        radial-gradient(circle at 22% 85%, rgba(52, 211, 153, 0.16), transparent 40%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--panel-border);
+      background: rgba(7, 11, 24, 0.85);
+      backdrop-filter: blur(14px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.04em; }
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--cyan), var(--pink));
+      box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+    }
+
+    .pill {
+      font-size: 12px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      background: rgba(34, 211, 238, 0.1);
+      color: #e0f2fe;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-variant-numeric: tabular-nums;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      padding: 6px 12px;
+      border-radius: 12px;
+    }
+
+    button {
+      background: linear-gradient(135deg, rgba(34, 211, 238, 0.22), rgba(129, 140, 248, 0.22));
+      color: var(--text);
+      border: 1px solid rgba(125, 211, 252, 0.45);
+      border-radius: 9px;
+      padding: 6px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    button:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 18px rgba(34, 211, 238, 0.22);
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .deck {
+      width: 100%;
+      max-width: 1000px;
+      background: var(--panel);
+      border: 1px solid var(--panel-border);
+      border-radius: 24px;
+      padding: 36px;
+      backdrop-filter: blur(18px);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .meta {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.18), rgba(244, 114, 182, 0.18));
+      border: 1px solid rgba(244, 114, 182, 0.35);
+      color: #fdf2f8;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(25px, 3.5vw, 38px);
+      margin-bottom: 18px;
+      line-height: 1.18;
+      background: linear-gradient(90deg, #ffffff 0%, #bae6fd 48%, #f5d0fe 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--panel-border);
+      border-top: 3px solid var(--accent-card, var(--cyan));
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .badge {
+      font-size: 11px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(251, 191, 36, 0.14);
+      color: #fde68a;
+      border: 1px solid rgba(251, 191, 36, 0.38);
+      white-space: nowrap;
+    }
+
+    ul { margin-top: 14px; padding-left: 20px; display: grid; gap: 11px; }
+    li {
+      line-height: 1.55;
+      color: var(--muted);
+      padding-left: 4px;
+    }
+    li::marker { color: var(--cyan); font-weight: 700; }
+    .step { display: none; }
+    .step.visible { display: list-item; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: rgba(15, 23, 42, 0.65);
+    }
+    th, td {
+      border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      padding: 11px 14px;
+      text-align: left;
+    }
+    th {
+      background: linear-gradient(90deg, rgba(34, 211, 238, 0.18), rgba(129, 140, 248, 0.18));
+      color: #f8fafc;
+      font-weight: 700;
+    }
+    tr:last-child td { border-bottom: none; }
+
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--panel-border);
+      background: rgba(7, 11, 24, 0.88);
+    }
+
+    .progress {
+      flex: 1;
+      min-width: 160px;
+      height: 8px;
+      background: rgba(148, 163, 184, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--cyan), var(--indigo), var(--pink));
+      transition: width 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span class="dot"></span>
+      <span>BEEQ2023 · BASIC ECONOMETRICS</span>
+      <span class="pill">UUM · SEFB · GROUP 5</span>
+    </div>
+    <div class="timer-box">
+      <span id="timer">06:00</span>
+      <button id="toggleTimer" type="button">Start</button>
+      <button id="resetTimer" type="button">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="deck" id="slideContainer"></section>
+  </main>
+
+  <footer>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <button id="prevBtn" type="button">← Prev</button>
+      <button id="revealBtn" type="button">Reveal Step</button>
+      <button id="nextBtn" type="button">Next →</button>
+    </div>
+    <div class="progress"><div class="bar" id="progressBar"></div></div>
+    <div class="pill" id="counter">Slide 1 / 12</div>
+  </footer>
+
+  <script>
+    const slides = [
+      {
+        meta: "Slide 1 · Title & Overview",
+        title: "Determinants of Japan's CPI Inflation (2020–2025)",
+        steps: [
+          "Course: BEEQ2023 Basic Econometrics — Group 5 Presentation",
+          "Sample: Monthly observations (n = 72) covering exchange rate, oil price, and labor slack",
+          "Goal: Estimate baseline OLS effects and verify classical linear regression assumptions"
+        ]
+      },
+      {
+        meta: "Slide 2 · Research Objective & Variables",
+        title: "Objective & Introduction to Variables (n = 72)",
+        cards: [
+          { color: "#22d3ee", head: "X₁: USDJPY (JPY/USD)", badge: "Independent", body: "Exchange rate level measuring Yen movement against the US dollar. Source: Statistics Bureau of Japan (e-Stat)." },
+          { color: "#fbbf24", head: "X₂: BRENT_USD (USD/bbl)", badge: "Independent", body: "Global crude oil benchmark capturing energy and transport costs. Source: FRED (IMF POILBREUSDM)." },
+          { color: "#f472b6", head: "X₃: UNEMP_RATE (%)", badge: "Independent", body: "Share of unemployed labor force reflecting labor-market slack. Source: Statistics Bureau of Japan (e-Stat)." }
+        ],
+        steps: [
+          "Dependent variable (Y): CPI_INFLATION — Japan monthly consumer price inflation.",
+          "Independent variables are introduced neutrally here without preset sign labels."
+        ]
+      },
+      {
+        meta: "Slide 3 · Econometric Model",
+        title: "Baseline Linear Regression Specification",
+        steps: [
+          "CPI_INFLATION_t = β₀ + β₁(USDJPY_t) + β₂(BRENT_USD_t) + β₃(UNEMP_RATE_t) + u_t",
+          "Estimated via Ordinary Least Squares (OLS) with n = 72 monthly observations."
+        ]
+      },
+      {
+        meta: "Slide 4 · Baseline OLS Output",
+        title: "Baseline OLS Estimation Summary",
+        table: [
+          ["Term", "Coefficient", "t-stat", "p-value"],
+          ["Intercept (β̂₀)", "1.3036", "—", "—"],
+          ["USDJPY (β̂₁)", "0.0531", "8.751", "0.000"],
+          ["BRENT_USD (β̂₂)", "0.0087", "1.780", "0.079"],
+          ["UNEMP_RATE (β̂₃)", "-2.6703", "-4.199", "0.000"]
+        ],
+        steps: [
+          "R² = 0.8311 | Adjusted R² = 0.8236 | F(3, 68) = 111.50 (p < 0.001)."
+        ]
+      },
+      {
+        meta: "Slide 5 · Multicollinearity",
+        title: "Variance Inflation Factor (VIF) Check",
+        steps: [
+          "VIF values: USDJPY = 2.0760, BRENT_USD = 1.9611, UNEMP_RATE = 1.3112.",
+          "All values are well below 10, indicating no severe multicollinearity concern."
+        ]
+      },
+      {
+        meta: "Slide 6 · Coefficient Interpretation",
+        title: "Economic Meaning of Estimated Slopes",
+        steps: [
+          "USDJPY (+0.0531, p = 0.000): Higher JPY/USD is associated with higher CPI inflation.",
+          "BRENT_USD (+0.0087, p = 0.079): Positive cost-push direction, marginal at 5%.",
+          "UNEMP_RATE (-2.6703, p = 0.000): Inverse relationship consistent with Phillips Curve dynamics."
+        ]
+      },
+      {
+        meta: "Slide 7 · Heteroscedasticity",
+        title: "Breusch-Pagan LM Test",
+        steps: [
+          "LM statistic = 1.0280 (p = 0.7945).",
+          "Fail to reject homoscedasticity at standard significance levels."
+        ]
+      },
+      {
+        meta: "Slide 8 · Autocorrelation Diagnostic",
+        title: "Durbin-Watson Serial Correlation Check",
+        steps: [
+          "Baseline Durbin-Watson d = 0.4453.",
+          "Strong positive serial correlation is present in the static OLS residuals."
+        ]
+      },
+      {
+        meta: "Slide 9 · Model Remedy",
+        title: "Dynamic Specification: Adding Lagged CPI",
+        steps: [
+          "Augmenting the model with CPI_{t-1} captures inflation persistence.",
+          "Durbin-Watson improves from 0.4453 to 1.9791; R² rises to 0.9577."
+        ]
+      },
+      {
+        meta: "Slide 10 · Robustness & Limitations",
+        title: "Key Caveats",
+        steps: [
+          "Static level estimates can be distorted by omitted dynamics.",
+          "External shocks (supply chains, policy shifts) require cautious causal claims."
+        ]
+      },
+      {
+        meta: "Slide 11 · Policy Implications",
+        title: "Takeaways for Monetary & Fiscal Policy",
+        steps: [
+          "Monitor currency pass-through alongside global energy prices.",
+          "Account for labor-market slack and inertia when calibrating policy."
+        ]
+      },
+      {
+        meta: "Slide 12 · Conclusion",
+        title: "Summary & Q&A",
+        steps: [
+          "Exchange rate and labor-market slack significantly explain Japan's CPI inflation in the baseline model.",
+          "Adding lagged CPI resolves residual autocorrelation (DW = 1.9791)."
+        ]
+      }
+    ];
+
+    let idx = 0;
+    let revealed = 1;
+
+    function render() {
+      const s = slides[idx];
+      const container = document.getElementById("slideContainer");
+      let html = `<div class="meta">${s.meta}</div><h1>${s.title}</h1>`;
+
+      if (s.cards) {
+        html += `<div class="grid">` + s.cards.map(c => `
+          <div class="card" style="--accent-card:${c.color};">
+            <div class="card-head"><span>${c.head}</span><span class="badge">${c.badge}</span></div>
+            <p style="color:#cbd5e1;font-size:14px;line-height:1.5;">${c.body}</p>
+          </div>
+        `).join("") + `</div>`;
+      }
+
+      if (s.table) {
+        html += `<table><thead><tr>${s.table[0].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>` +
+          s.table.slice(1).map(r => `<tr>${r.map(cell => `<td>${cell}</td>`).join("")}</tr>`).join("") +
+          `</tbody></table>`;
+      }
+
+      if (s.steps) {
+        html += `<ul>` + s.steps.map((st, i) =>
+          `<li class="step ${i < revealed ? "visible" : ""}">${st}</li>`
+        ).join("") + `</ul>`;
+      }
+
+      container.innerHTML = html;
+      document.getElementById("counter").textContent = `Slide ${idx + 1} / ${slides.length}`;
+      document.getElementById("progressBar").style.width = `${((idx + 1) / slides.length) * 100}%`;
+      location.hash = `#${idx + 1}`;
+    }
+
+    function go(delta) {
+      idx = Math.max(0, Math.min(slides.length - 1, idx + delta));
+      revealed = 1;
+      render();
+    }
+
+    document.getElementById("prevBtn").onclick = () => go(-1);
+    document.getElementById("nextBtn").onclick = () => go(1);
+    document.getElementById("revealBtn").onclick = () => {
+      const maxSteps = (slides[idx].steps || []).length;
+      if (revealed < maxSteps) { revealed++; render(); }
+    };
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight") go(1);
+      if (e.key === "ArrowLeft") go(-1);
+      if (e.key === " ") { e.preventDefault(); document.getElementById("revealBtn").click(); }
+    });
+
+    let remaining = 360;
+    let interval = null;
+    const timerEl = document.getElementById("timer");
+    const toggleBtn = document.getElementById("toggleTimer");
+
+    function paintTimer() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const sec = String(remaining % 60).padStart(2, "0");
+      timerEl.textContent = `${m}:${sec}`;
+    }
+
+    toggleBtn.onclick = () => {
+      if (interval) {
+        clearInterval(interval);
+        interval = null;
+        toggleBtn.textContent = "Start";
+      } else {
+        toggleBtn.textContent = "Pause";
+        interval = setInterval(() => {
+          if (remaining > 0) { remaining--; paintTimer(); }
+        }, 1000);
+      }
+    };
+
+    document.getElementById("resetTimer").onclick = () => {
+      clearInterval(interval);
+      interval = null;
+      remaining = 360;
+      toggleBtn.textContent = "Start";
+      paintTimer();
+    };
+
+    const hashNum = parseInt(location.hash.replace("#", ""), 10);
+    if (!Number.isNaN(hashNum) && hashNum >= 1 && hashNum <= slides.length) idx = hashNum - 1;
+    paintTimer();
+    render();
+  </script>
+</body>
+</html>
