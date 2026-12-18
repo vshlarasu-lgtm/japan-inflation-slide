@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Determinants of Japan's CPI Inflation (2020–2025) | BEEQ2023 Group 5</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at 15% 20%, rgba(56, 189, 248, 0.14), transparent 35%),
+                  radial-gradient(circle at 85% 80%, rgba(168, 85, 247, 0.14), transparent 35%),
+                  radial-gradient(circle at 50% 50%, rgba(15, 23, 42, 1), rgba(2, 6, 23, 1));
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism panel */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.55);
+    }
+
+    .glass-subcard {
+      background: rgba(30, 41, 59, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Slide transitions */
+    .slide {
+      display: none;
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+    .slide.active {
+      display: flex;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Step-by-step reveal */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      pointer-events: none;
+    }
+    .reveal-item.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    /* Subtle pulse for timer warning */
+    @keyframes pulse-warn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .timer-warn {
+      animation: pulse-warn 1s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- TOP HEADER BAR -->
+  <header class="w-full px-4 sm:px-6 lg:px-8 pt-4 pb-2 z-20">
+    <div class="max-w-6xl mx-auto glass-card rounded-2xl px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Course Label -->
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-rose-500 shadow-[0_0_10px_rgba(244,63,94,0.8)]"></span>
+        <span class="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-100">
+          BEEQ2023 Basic Econometrics
+        </span>
+      </div>
+
+      <!-- Group Badge -->
+      <div class="hidden sm:flex items-center px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-400/30 text-amber-300 text-xs font-semibold tracking-wide">
+        UUM · SEFB · GROUP 5
+      </div>
+
+      <!-- 6-Minute Countdown Timer -->
+      <div class="flex items-center gap-2 bg-slate-900/70 border border-white/10 rounded-full px-3 py-1.5">
+        <span id="timer-display" class="font-mono text-sm font-bold text-sky-400 min-w-[46px] text-center">06:00</span>
+        <button id="timer-toggle" type="button" class="text-xs font-medium px-2.5 py-1 rounded-full bg-sky-500/20 hover:bg-sky-500/30 text-sky-200 transition cursor-pointer">
+          Start
+        </button>
+        <button id="timer-reset" type="button" title="Reset timer" class="text-xs font-medium px-2 py-1 rounded-full bg-slate-700/60 hover:bg-slate-600/80 text-slate-200 transition cursor-pointer">
+          ↺
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SLIDE CONTAINER -->
+  <main class="flex-1 w-full px-4 sm:px-6 lg:px-8 py-4 flex items-center justify-center">
+    <div id="presentation-stage" class="w-full max-w-5xl glass-card rounded-3xl p-6 sm:p-10 min-h-[480px] sm:min-h-[540px] flex flex-col justify-between relative overflow-hidden">
+      
+      <!-- Top accent gradient bar -->
+      <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-sky-400 via-indigo-400 to-purple-500"></div>
+
+      <!-- SLIDE 1: TITLE SLIDE -->
+      <section class="slide active flex-col justify-center flex-1 text-center py-6" data-slide="1">
+        <div class="inline-flex items-center justify-center mx-auto mb-5 px-4 py-1.5 rounded-full bg-sky-500/10 border border-sky-400/25 text-sky-300 text-xs font-semibold tracking-widest uppercase">
+          UUM · SEFB · Group 5 Presentation
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-tight mb-4">
+          Determinants of Japan's <br class="hidden sm:inline" />
+          <span class="bg-gradient-to-r from-sky-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
+            CPI Inflation (2020–2025)
+          </span>
+        </h1>
+        <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-8">
+          An Empirical Econometric Analysis Using Monthly Time-Series Data (<span class="font-semibold text-white">n = 72</span>)
+        </p>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 max-w-2xl mx-auto text-left">
+          <div class="glass-subcard rounded-2xl p-4">
+            <div class="text-xs text-slate-400 uppercase tracking-wider">Course</div>
+            <div class="text-sm font-semibold text-white mt-1">BEEQ2023 Basic Econometrics</div>
+          </div>
+          <div class="glass-subcard rounded-2xl p-4">
+            <div class="text-xs text-slate-400 uppercase tracking-wider">Sample Period</div>
+            <div class="text-sm font-semibold text-white mt-1">Jan 2020 – Dec 2025</div>
+          </div>
+          <div class="glass-subcard rounded-2xl p-4">
+            <div class="text-xs text-slate-400 uppercase tracking-wider">Method</div>
+            <div class="text-sm font-semibold text-white mt-1">Multiple Linear OLS</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 2: RESEARCH OBJECTIVE & VARIABLES (NO EXPECTED SIGN BADGES) -->
+      <section class="slide flex-col flex-1" data-slide="2">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 2 · Research Objective &amp; Variables</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-2">Objective &amp; Introduction to Variables (n = 72)</h2>
+          <p class="text-sm text-slate-300 mb-5">
+            To examine how exchange rate movements, global crude oil prices, and unemployment rate influence Japan's monthly CPI inflation.
+          </p>
+        </div>
+
+        <div class="space-y-3 my-auto">
+          <!-- Dependent Variable -->
+          <div class="reveal-item glass-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-l-4 border-l-sky-400">
+            <div>
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-base font-bold text-white">Y: CPI_INFLATION (%)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sky-500/20 text-sky-300 border border-sky-400/30">Dependent</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mt-1">Japan's monthly Consumer Price Index inflation rate. <em class="text-slate-400">Source: Statistics Bureau of Japan (e-Stat).</em></p>
+            </div>
+          </div>
+
+          <!-- X1: USDJPY -->
+          <div class="reveal-item glass-subcard rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white">X₁: USDJPY (JPY/USD)</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/25 text-slate-200 border border-slate-400/30">Independent</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+              Exchange rate (higher value = Yen depreciation, raising import costs). <em class="text-slate-400">Source: Statistics Bureau of Japan (e-Stat).</em>
+            </p>
+          </div>
+
+          <!-- X2: BRENT_USD -->
+          <div class="reveal-item glass-subcard rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white">X₂: BRENT_USD (USD/bbl)</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/25 text-slate-200 border border-slate-400/30">Independent</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+              Global crude oil benchmark driving energy &amp; transport costs. <em class="text-slate-400">Source: FRED (IMF POILBREUSDM).</em>
+            </p>
+          </div>
+
+          <!-- X3: UNEMP_RATE -->
+          <div class="reveal-item glass-subcard rounded-2xl p-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h3 class="text-base font-bold text-white">X₃: UNEMP_RATE (%)</h3>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/25 text-slate-200 border border-slate-400/30">Independent</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+              Share of unemployed labor force (labor market indicator / Phillips Curve demand slack). <em class="text-slate-400">Source: Statistics Bureau of Japan (e-Stat).</em>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 3: ECONOMETRIC MODEL SPECIFICATION -->
+      <section class="slide flex-col flex-1" data-slide="3">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 3 · Methodology</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Econometric Model Specification</h2>
+        </div>
+
+        <div class="my-auto space-y-5">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 text-center border border-indigo-400/25">
+            <p class="text-xs uppercase tracking-widest text-indigo-300 mb-3 font-semibold">Linear Level Multiple Regression Model (OLS)</p>
+            <div class="text-lg sm:text-2xl font-mono font-bold text-white leading-relaxed">
+              CPI_INFLATION<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub> USDJPY<sub>t</sub> + β<sub>2</sub> BRENT_USD<sub>t</sub> + β<sub>3</sub> UNEMP_RATE<sub>t</sub> + u<sub>t</sub>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="reveal-item glass-subcard rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-sky-300 uppercase tracking-wider mb-2">Sample &amp; Timeframe</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Monthly time-series observations from <span class="text-white font-semibold">2020 to 2025</span>, yielding a total sample size of <span class="text-white font-semibold">n = 72</span> observations.
+              </p>
+            </div>
+            <div class="reveal-item glass-subcard rounded-2xl p-5">
+              <h3 class="text-sm font-bold text-purple-300 uppercase tracking-wider mb-2">Estimation Strategy</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Estimated via <span class="text-white font-semibold">Ordinary Least Squares (OLS)</span>, followed by multicollinearity (VIF), heteroscedasticity (Breusch-Pagan), and autocorrelation (Durbin-Watson) diagnostic checks.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 4: BASELINE OLS REGRESSION RESULTS -->
+      <section class="slide flex-col flex-1" data-slide="4">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 4 · Empirical Output</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-5">Baseline OLS Regression Results (n = 72)</h2>
+        </div>
+
+        <div class="my-auto space-y-5">
+          <div class="reveal-item glass-subcard rounded-2xl overflow-x-auto">
+            <table class="w-full text-left text-sm">
+              <thead class="bg-slate-900/60 text-slate-300 text-xs uppercase tracking-wider">
+                <tr>
+                  <th class="px-4 py-3">Variable</th>
+                  <th class="px-4 py-3">Coefficient</th>
+                  <th class="px-4 py-3">t-Statistic</th>
+                  <th class="px-4 py-3">p-Value</th>
+                  <th class="px-4 py-3">Significance</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-white/10 text-slate-200">
+                <tr>
+                  <td class="px-4 py-3 font-medium">Intercept (β<sub>0</sub>)</td>
+                  <td class="px-4 py-3 font-mono">1.3036</td>
+                  <td class="px-4 py-3 font-mono">—</td>
+                  <td class="px-4 py-3 font-mono">—</td>
+                  <td class="px-4 py-3 text-slate-400">Baseline constant</td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">USDJPY (β<sub>1</sub>)</td>
+                  <td class="px-4 py-3 font-mono text-emerald-300 font-semibold">+0.0531</td>
+                  <td class="px-4 py-3 font-mono">8.751</td>
+                  <td class="px-4 py-3 font-mono">0.000</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Significant at 1%</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">BRENT_USD (β<sub>2</sub>)</td>
+                  <td class="px-4 py-3 font-mono text-amber-300 font-semibold">+0.0087</td>
+                  <td class="px-4 py-3 font-mono">1.780</td>
+                  <td class="px-4 py-3 font-mono">0.079</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-amber-500/20 text-amber-300 border border-amber-400/30">Significant at 10%</span></td>
+                </tr>
+                <tr>
+                  <td class="px-4 py-3 font-semibold text-white">UNEMP_RATE (β<sub>3</sub>)</td>
+                  <td class="px-4 py-3 font-mono text-rose-300 font-semibold">-2.6703</td>
+                  <td class="px-4 py-3 font-mono">-4.199</td>
+                  <td class="px-4 py-3 font-mono">0.000</td>
+                  <td class="px-4 py-3"><span class="px-2 py-0.5 rounded-full text-xs bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">Significant at 1%</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="reveal-item grid grid-cols-1 sm:grid-cols-3 gap-4 text-center">
+            <div class="glass-subcard rounded-2xl p-4">
+              <div class="text-xs text-slate-400 uppercase">R-Squared (R²)</div>
+              <div class="text-2xl font-bold text-sky-300 font-mono mt-1">0.8311</div>
+            </div>
+            <div class="glass-subcard rounded-2xl p-4">
+              <div class="text-xs text-slate-400 uppercase">Adjusted R²</div>
+              <div class="text-2xl font-bold text-indigo-300 font-mono mt-1">0.8236</div>
+            </div>
+            <div class="glass-subcard rounded-2xl p-4">
+              <div class="text-xs text-slate-400 uppercase">F-Statistic F(3, 68)</div>
+              <div class="text-2xl font-bold text-purple-300 font-mono mt-1">111.50</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 5: INTERPRETATION OF EXCHANGE RATE & OIL PRICE -->
+      <section class="slide flex-col flex-1" data-slide="5">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 5 · Coefficient Interpretation</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Exchange Rate &amp; Crude Oil Price</h2>
+        </div>
+
+        <div class="my-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 border-t-4 border-t-emerald-400">
+            <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-2">USDJPY (β̂₁ = +0.0531)</div>
+            <h3 class="text-xl font-bold text-white mb-3">Strong Import Pass-Through</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Holding other factors constant, a <span class="text-white font-semibold">1-unit rise in USDJPY</span> (Yen depreciation) increases Japan's CPI inflation by <span class="text-emerald-300 font-semibold">0.0531 percentage points</span>.
+            </p>
+            <div class="text-xs text-slate-400 bg-slate-900/50 rounded-xl p-3">
+              Statistically significant at the <span class="text-white font-semibold">1% level</span> (t = 8.751, p = 0.000).
+            </div>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-6 border-t-4 border-t-amber-400">
+            <div class="text-xs font-bold text-amber-300 uppercase tracking-wider mb-2">BRENT_USD (β̂₂ = +0.0087)</div>
+            <h3 class="text-xl font-bold text-white mb-3">Marginal Energy Cost Effect</h3>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              Holding other factors constant, a <span class="text-white font-semibold">$1/bbl increase in Brent crude</span> raises CPI inflation by <span class="text-amber-300 font-semibold">0.0087 percentage points</span>.
+            </p>
+            <div class="text-xs text-slate-400 bg-slate-900/50 rounded-xl p-3">
+              Marginally significant at the <span class="text-white font-semibold">10% level</span> (t = 1.780, p = 0.079).
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 6: INTERPRETATION OF UNEMPLOYMENT RATE -->
+      <section class="slide flex-col flex-1" data-slide="6">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 6 · Coefficient Interpretation</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Unemployment Rate &amp; The Phillips Curve</h2>
+        </div>
+
+        <div class="my-auto space-y-5">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 border-l-4 border-l-rose-400">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="text-lg font-bold text-white">UNEMP_RATE (β̂₃ = -2.6703)</h3>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">p = 0.000 (Sig. at 1%)</span>
+            </div>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Holding other factors constant, a <span class="text-white font-semibold">1 percentage point increase</span> in the unemployment rate reduces Japan's CPI inflation by <span class="text-rose-300 font-semibold">2.6703 percentage points</span>.
+            </p>
+          </div>
+
+          <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="glass-subcard rounded-2xl p-5">
+              <h4 class="text-sm font-bold text-sky-300 uppercase tracking-wider mb-2">Why Is the Sign Negative?</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                This inverse relationship is fully consistent with <span class="text-white font-semibold">Phillips Curve theory</span>: higher unemployment signals labor market slack, reducing household income and wage bargaining power.
+              </p>
+            </div>
+            <div class="glass-subcard rounded-2xl p-5">
+              <h4 class="text-sm font-bold text-indigo-300 uppercase tracking-wider mb-2">Transmission Mechanism</h4>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Unemployment ↑ &nbsp;→&nbsp; Wage &amp; demand pressure ↓ &nbsp;→&nbsp; Businesses hold prices steady &nbsp;→&nbsp; <span class="text-white font-semibold">Inflation ↓</span>.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 7: GOODNESS OF FIT & JOINT SIGNIFICANCE -->
+      <section class="slide flex-col flex-1" data-slide="7">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 7 · Model Evaluation</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Goodness of Fit &amp; Joint Significance</h2>
+        </div>
+
+        <div class="my-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 text-center">
+            <div class="text-xs font-bold text-sky-300 uppercase tracking-wider mb-2">R-Squared (R²)</div>
+            <div class="text-4xl font-extrabold text-white font-mono my-3">83.11%</div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Proportion of total variation in Japan's CPI inflation explained jointly by the three predictors (<span class="font-mono text-white">0.8311</span>).
+            </p>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-6 text-center">
+            <div class="text-xs font-bold text-indigo-300 uppercase tracking-wider mb-2">Adjusted R²</div>
+            <div class="text-4xl font-extrabold text-white font-mono my-3">82.36%</div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Accounts for degrees of freedom (<span class="font-mono text-white">0.8236</span>), confirming strong explanatory power without overfitting.
+            </p>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-6 text-center">
+            <div class="text-xs font-bold text-purple-300 uppercase tracking-wider mb-2">F-Test F(3, 68)</div>
+            <div class="text-4xl font-extrabold text-white font-mono my-3">111.50</div>
+            <p class="text-xs sm:text-sm text-slate-300">
+              Strongly rejects the null hypothesis that all slope coefficients equal zero — predictors are <span class="text-white font-semibold">jointly significant</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 8: DIAGNOSTIC TESTING — MULTICOLLINEARITY (VIF) -->
+      <section class="slide flex-col flex-1" data-slide="8">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 8 · Diagnostic Testing</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Multicollinearity Check (VIF)</h2>
+        </div>
+
+        <div class="my-auto space-y-5">
+          <div class="reveal-item glass-subcard rounded-2xl p-6 space-y-4">
+            <!-- USDJPY bar -->
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-semibold text-white">USDJPY</span>
+                <span class="font-mono text-sky-300 font-bold">VIF = 2.0760</span>
+              </div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-sky-400 to-indigo-400 rounded-full" style="width: 20.8%;"></div>
+              </div>
+            </div>
+
+            <!-- BRENT_USD bar -->
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-semibold text-white">BRENT_USD</span>
+                <span class="font-mono text-indigo-300 font-bold">VIF = 1.9611</span>
+              </div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-indigo-400 to-purple-400 rounded-full" style="width: 19.6%;"></div>
+              </div>
+            </div>
+
+            <!-- UNEMP_RATE bar -->
+            <div>
+              <div class="flex justify-between text-sm mb-1.5">
+                <span class="font-semibold text-white">UNEMP_RATE</span>
+                <span class="font-mono text-emerald-300 font-bold">VIF = 1.3112</span>
+              </div>
+              <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full" style="width: 13.1%;"></div>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-400 pt-2 flex justify-between">
+              <span>0</span>
+              <span>Rule of thumb threshold: VIF &lt; 10</span>
+              <span>10</span>
+            </div>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-4 border-l-4 border-l-emerald-400 flex items-center gap-3">
+            <span class="text-emerald-400 text-xl font-bold">✓</span>
+            <p class="text-sm text-slate-200">
+              All VIF values are well below <span class="text-white font-semibold">10</span>. There is <span class="text-emerald-300 font-semibold">no severe multicollinearity</span> among the independent variables.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 9: DIAGNOSTIC TESTING — HETEROSCEDASTICITY -->
+      <section class="slide flex-col flex-1" data-slide="9">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 9 · Diagnostic Testing</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Heteroscedasticity (Breusch-Pagan Test)</h2>
+        </div>
+
+        <div class="my-auto space-y-5">
+          <div class="reveal-item grid grid-cols-1 sm:grid-cols-2 gap-5 text-center">
+            <div class="glass-subcard rounded-2xl p-6">
+              <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">LM Statistic</div>
+              <div class="text-4xl font-extrabold font-mono text-sky-300">1.0280</div>
+            </div>
+            <div class="glass-subcard rounded-2xl p-6">
+              <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">p-Value</div>
+              <div class="text-4xl font-extrabold font-mono text-emerald-300">0.7945</div>
+            </div>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-6 border-l-4 border-l-emerald-400">
+            <h3 class="text-base font-bold text-white mb-2">Decision &amp; Conclusion</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Since <span class="font-mono text-white">p = 0.7945 &gt; 0.05</span>, we <span class="text-emerald-300 font-semibold">fail to reject the null hypothesis</span> of homoscedasticity. The residual variance is constant, meaning there is <span class="text-white font-semibold">no heteroscedasticity issue</span>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 10: DIAGNOSTIC TESTING — AUTOCORRELATION & REMEDY -->
+      <section class="slide flex-col flex-1" data-slide="10">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 10 · Diagnostic Testing &amp; Remedy</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Autocorrelation &amp; Dynamic Remedy</h2>
+        </div>
+
+        <div class="my-auto space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="reveal-item glass-subcard rounded-2xl p-6 border-t-4 border-t-rose-400">
+              <div class="text-xs font-bold text-rose-300 uppercase tracking-wider mb-1">Before Remedy (Baseline OLS)</div>
+              <div class="text-3xl font-extrabold font-mono text-white my-2">DW = 0.4453</div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Positive first-order autocorrelation detected in the baseline residuals.
+              </p>
+            </div>
+
+            <div class="reveal-item glass-subcard rounded-2xl p-6 border-t-4 border-t-emerald-400">
+              <div class="text-xs font-bold text-emerald-300 uppercase tracking-wider mb-1">After Remedy (Add CPI<sub>t−1</sub>)</div>
+              <div class="text-3xl font-extrabold font-mono text-white my-2">DW = 1.9791</div>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Autocorrelation resolved (close to ideal 2.0) and <span class="text-emerald-300 font-semibold font-mono">R² rises to 0.9577</span>.
+              </p>
+            </div>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-4 text-center text-sm text-slate-200">
+            <span class="font-semibold text-sky-300">Remedy Applied:</span> Added lagged dependent variable (<span class="font-mono text-white">CPI<sub>t−1</sub></span>) to capture inflation persistence.
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 11: POLICY IMPLICATIONS -->
+      <section class="slide flex-col flex-1" data-slide="11">
+        <div>
+          <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-1">Slide 11 · Recommendations</p>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mb-6">Policy Implications</h2>
+        </div>
+
+        <div class="my-auto grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div class="reveal-item glass-subcard rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center font-bold mb-4">01</div>
+            <h3 class="text-base font-bold text-white mb-2">Yen Stability &amp; BoJ Policy</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Coordinate monetary policy to prevent excessive Yen depreciation and curb imported inflation pass-through.
+            </p>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 flex items-center justify-center font-bold mb-4">02</div>
+            <h3 class="text-base font-bold text-white mb-2">Energy Shock Buffers</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Strengthen energy diversification and targeted subsidies to dampen global Brent crude price volatility.
+            </p>
+          </div>
+
+          <div class="reveal-item glass-subcard rounded-2xl p-6">
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center font-bold mb-4">03</div>
+            <h3 class="text-base font-bold text-white mb-2">Balanced Labor Market</h3>
+            <p class="text-sm text-slate-300 leading-relaxed">
+              Support employment growth and productivity gains to sustain healthy wages without overheating consumer prices.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLIDE 12: CONCLUSION & Q&A -->
+      <section class="slide flex-col justify-center flex-1 text-center py-4" data-slide="12">
+        <p class="text-xs font-bold tracking-widest uppercase text-sky-400 mb-2">Slide 12 · Summary</p>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mb-6">Conclusion &amp; Q&amp;A</h2>
+
+        <div class="max-w-3xl mx-auto text-left space-y-3 mb-8 w-full">
+          <div class="reveal-item glass-subcard rounded-2xl p-4 flex items-start gap-3">
+            <span class="text-sky-400 font-bold mt-0.5">•</span>
+            <p class="text-sm text-slate-200"><span class="text-white font-semibold">USDJPY (+0.0531)</span> and <span class="text-white font-semibold">UNEMP_RATE (−2.6703)</span> are both strongly significant at the <span class="text-emerald-300 font-semibold">1% level</span> (p = 0.000).</p>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-4 flex items-start gap-3">
+            <span class="text-amber-400 font-bold mt-0.5">•</span>
+            <p class="text-sm text-slate-200"><span class="text-white font-semibold">BRENT_USD (+0.0087)</span> is marginally significant at the <span class="text-amber-300 font-semibold">10% level</span> (p = 0.079).</p>
+          </div>
+          <div class="reveal-item glass-subcard rounded-2xl p-4 flex items-start gap-3">
+            <span class="text-purple-400 font-bold mt-0.5">•</span>
+            <p class="text-sm text-slate-200">Adding lagged inflation (<span class="font-mono text-white">CPI<sub>t−1</sub></span>) resolves autocorrelation, improving <span class="font-mono text-white">DW</span> from 0.4453 to <span class="text-emerald-300 font-semibold font-mono">1.9791</span> and <span class="font-mono text-white">R²</span> to <span class="text-emerald-300 font-semibold font-mono">0.9577</span>.</p>
+          </div>
+        </div>
+
+        <div class="text-xl font-bold bg-gradient-to-r from-sky-300 via-indigo-300 to-purple-300 bg-clip-text text-transparent">
+          Thank You! Any Questions?
+        </div>
+      </section>
+
+      <!-- Subtle step hint inside card bottom -->
+      <div class="mt-4 pt-3 border-t border-white/10 flex items-center justify-between text-xs text-slate-400">
+        <span id="reveal-hint">Click card or press Space / → to reveal points</span>
+        <span id="progress-label" class="font-mono text-slate-300">Slide 1 / 12</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <footer class="w-full px-4 sm:px-6 lg:px-8 pb-5 pt-1 z-20">
+    <div class="max-w-5xl mx-auto flex items-center justify-between gap-3">
+      <button id="prev-btn" type="button" class="px-5 py-2.5 rounded-full glass-card hover:bg-slate-800/80 text-sm font-semibold text-slate-200 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+        ← Previous
+      </button>
+
+      <!-- Progress bar -->
+      <div class="flex-1 max-w-md h-1.5 bg-slate-800 rounded-full overflow-hidden hidden sm:block">
+        <div id="progress-bar" class="h-full bg-gradient-to-r from-sky-400 to-purple-500 transition-all duration-300" style="width: 8.33%;"></div>
+      </div>
+
+      <button id="next-btn" type="button" class="px-5 py-2.5 rounded-full bg-sky-500 hover:bg-sky-400 text-sm font-semibold text-slate-950 shadow-lg shadow-sky-500/20 disabled:opacity-40 disabled:cursor-not-allowed transition cursor-pointer">
+        Next →
+      </button>
+    </div>
+  </footer>
+
+  <!-- PRESENTATION & TIMER LOGIC -->
+  <script>
+    (function () {
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIndex = 0;
+
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+      const progressLabel = document.getElementById('progress-label');
+      const progressBar = document.getElementById('progress-bar');
+      const revealHint = document.getElementById('reveal-hint');
+      const stage = document.getElementById('presentation-stage');
+
+      // Reveal items helper
+      function getHiddenItems(slideEl) {
+        return Array.from(slideEl.querySelectorAll('.reveal-item:not(.visible)'));
+      }
+
+      function revealAllInSlide(slideEl) {
+        slideEl.querySelectorAll('.reveal-item').forEach(el => el.classList.add('visible'));
+      }
+
+      function resetRevealsInSlide(slideEl) {
+        slideEl.querySelectorAll('.reveal-item').forEach(el => el.classList.remove('visible'));
+      }
+
+      function updateHint() {
+        const hidden = getHiddenItems(slides[currentIndex]);
+        if (hidden.length > 0) {
+          revealHint.textContent = `${hidden.length} item${hidden.length > 1 ? 's' : ''} left — click or press → / Space`;
+          revealHint.className = 'text-sky-300 font-medium';
+        } else {
+          revealHint.textContent = currentIndex < totalSlides - 1 ? 'All points shown — press → for next slide' : 'End of presentation';
+          revealHint.className = 'text-slate-400';
+        }
+      }
+
+      function showSlide(index, revealAll = false) {
+        if (index < 0 || index >= totalSlides) return;
+        slides[currentIndex].classList.remove('active');
+        currentIndex = index;
+        const activeSlide = slides[currentIndex];
+        activeSlide.classList.add('active');
+
+        if (revealAll) {
+          revealAllInSlide(activeSlide);
+        } else {
+          resetRevealsInSlide(activeSlide);
+          // Automatically show first item for smooth flow on click
+          const firstHidden = getHiddenItems(activeSlide)[0];
+          if (firstHidden) firstHidden.classList.add('visible');
+        }
+
+        // Update UI
+        const slideNum = currentIndex + 1;
+        progressLabel.textContent = `Slide ${slideNum} / ${totalSlides}`;
+        progressBar.style.width = `${(slideNum / totalSlides) * 100}%`;
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.disabled = currentIndex === totalSlides - 1 && getHiddenItems(activeSlide).length === 0;
+
+        // Update URL hash without scrolling
+        if (history.replaceState) {
+          history.replaceState(null, '', `#${slideNum}`);
+        } else {
+          window.location.hash = `#${slideNum}`;
+        }
+
+        updateHint();
+      }
+
+      function handleAdvance() {
+        const hidden = getHiddenItems(slides[currentIndex]);
+        if (hidden.length > 0) {
+          hidden[0].classList.add('visible');
+          updateHint();
+          return;
+        }
+        if (currentIndex < totalSlides - 1) {
+          showSlide(currentIndex + 1, false);
+        }
+      }
+
+      function handlePrev() {
+        if (currentIndex > 0) {
+          showSlide(currentIndex - 1, true);
+        }
+      }
+
+      // Click on stage reveals next item
+      stage.addEventListener('click', (e) => {
+        if (e.target.closest('button') || e.target.closest('a')) return;
+        handleAdvance();
+      });
+
+      prevBtn.addEventListener('click', handlePrev);
+      nextBtn.addEventListener('click', handleAdvance);
+
+      // Keyboard navigation
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight' || e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          handleAdvance();
+        } else if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          handlePrev();
+        }
+      });
+
+      // Hash initialization
+      function loadFromHash() {
+        const match = window.location.hash.match(/^#(\d+)$/);
+        if (match) {
+          const num = parseInt(match[1], 10);
+          if (num >= 1 && num <= totalSlides) {
+            showSlide(num - 1, false);
+            return;
+          }
+        }
+        showSlide(0, false);
+      }
+
+      window.addEventListener('hashchange', loadFromHash);
+      loadFromHash();
+
+      // 6-Minute Countdown Timer
+      const INITIAL_SECONDS = 360;
+      let remainingSeconds = INITIAL_SECONDS;
+      let timerInterval = null;
+      const timerDisplay = document.getElementById('timer-display');
+      const timerToggle = document.getElementById('timer-toggle');
+      const timerReset = document.getElementById('timer-reset');
+
+      function renderTimer() {
+        const mins = Math.floor(remainingSeconds / 60).toString().padStart(2, '0');
+        const secs = (remainingSeconds % 60).toString().padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+        if (remainingSeconds <= 60 && remainingSeconds > 0) {
+          timerDisplay.className = 'font-mono text-sm font-bold text-amber-400 timer-warn min-w-[46px] text-center';
+        } else if (remainingSeconds === 0) {
+          timerDisplay.className = 'font-mono text-sm font-bold text-rose-400 min-w-[46px] text-center';
+        } else {
+          timerDisplay.className = 'font-mono text-sm font-bold text-sky-400 min-w-[46px] text-center';
+        }
+      }
+
+      timerToggle.addEventListener('click', () => {
+        if (timerInterval) {
+          clearInterval(timerInterval);
+          timerInterval = null;
+          timerToggle.textContent = 'Start';
+        } else {
+          if (remainingSeconds <= 0) remainingSeconds = INITIAL_SECONDS;
+          timerToggle.textContent = 'Pause';
+          timerInterval = setInterval(() => {
+            if (remainingSeconds > 0) {
+              remainingSeconds--;
+              renderTimer();
+            } else {
+              clearInterval(timerInterval);
+              timerInterval = null;
+              timerToggle.textContent = 'Start';
+            }
+          }, 1000);
+        }
+      });
+
+      timerReset.addEventListener('click', () => {
+        clearInterval(timerInterval);
+        timerInterval = null;
+        remainingSeconds = INITIAL_SECONDS;
+        timerToggle.textContent = 'Start';
+        renderTimer();
+      });
+
+      renderTimer();
+    })();
+  </script>
+</body>
+</html>
